@@ -1258,7 +1258,7 @@ Love yaa 🤍</p>
         setTimeout(() => {
           clearInterval(calibInterval);
           const ambientLevel = calibSum / calibSamples;
-          const blowThreshold = Math.max(ambientLevel * 2.0, calibMax + 40, ambientLevel + 60, 150);
+          const blowThreshold = Math.max(ambientLevel * 1.3, calibMax + 15, ambientLevel + 25, 70);
           micStatus.textContent = 'Ready! Blow into your mic 💨';
           detectBlow(blowThreshold);
         }, 2500);
@@ -1278,7 +1278,7 @@ Love yaa 🤍</p>
 
     let blowCooldown = 0;
     let sustainedFrames = 0; 
-    const SUSTAIN_NEEDED = 18; 
+    const SUSTAIN_NEEDED = 6; 
 
     function loop(){
       if(finished){ cancelAnimationFrame(micRAF); return; }
@@ -1303,7 +1303,7 @@ Love yaa 🤍</p>
         extinguishOne();
         extinguishOne();
         sustainedFrames = 0;
-        blowCooldown = 45;
+        blowCooldown = 20;
       }
       if(blowCooldown > 0) blowCooldown--;
 
